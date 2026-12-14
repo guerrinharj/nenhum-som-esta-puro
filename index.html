@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NENHUM SOM ESTÁ PURO</title>
+  <link rel="icon" href="data:," />
+  <body>
+    <div id="app">
+      <header>
+        <h1>
+          <svg
+            width="36"
+            height="32"
+            viewBox="0 0 36 32"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M1 13v6M5 8v16M9 3v26M13 0v32M17 6v20M21 11v10M25 5v22M29 8v16M33 13v6"
+            /></svg
+          >NENHUM SOM ESTÁ PURO
+        </h1>
+        <div class="row">
+          <details id="menu">
+            <summary>Menu</summary>
+            <div>
+              <button id="simulation">Simulation</button>
+              <button id="installation">Installation</button>
+              <button id="projection">Projection ↗</button>
+              <div id="tools"></div>
+            </div>
+          </details>
+          <button class="primary" id="start">▶　Iniciar áudio</button
+          ><button id="panic">■　Panic</button>
+        </div>
+      </header>
+      <main>
+        <section>
+          <canvas id="scene"></canvas>
+          <div class="upper">
+            <div>
+              <div class="tag" id="mode"></div>
+              <div id="stats"></div><button id="hands">Câmera desligada</button>
+            </div>
+            <div class="row">
+              <button id="marks">◎　Campos</button
+              ><button id="expand" title="Tela cheia">⛶</button>
+            </div>
+          </div>
+          <div class="lower">
+            <div id="sim">
+              <div class="row">
+                <button id="add">＋ Visitante</button
+                ><button id="body">Corpo</button
+                ><button id="auto">Auto walk</button
+                ><button id="pause">Ⅱ</button>
+              </div>
+              <div class="hint" id="handsHint">
+                Arraste em cada metade da tela para mover a mão daquele lado ·
+                Roda para estender
+              </div>
+              <div class="hint">
+                W A S D　/　↑ ↓ ← →　Mover　　 Q E　Girar　　 Clique no chão
+                para caminhar
+              </div>
+            </div>
+            <div id="live"></div>
+            <div class="row">
+              <select id="view" aria-label="Vista">
+                <option value="Pessoa">Primeira pessoa</option>
+                <option>Galeria</option>
+                <option>Axonométrica</option>
+                <option>Topo</option>
+                <option>Orbital</option></select
+              ><button id="hide" title="Expandir monitor" aria-expanded="false">⌃</button>
+            </div>
+          </div>
+        </section>
+        <aside hidden>
+          <div id="content"></div>
+        </aside>
+      </main>
+      <footer hidden>
+        <div id="fund">
+          <div class="tag">Fundamental</div>
+          <strong id="frequency"></strong><small id="pitch"></small>
+        </div>
+        <div id="spectrum">
+          <div class="tag">Espectro harmônico <span id="preset"></span></div>
+          <div id="bars"></div>
+        </div>
+        <div id="levels">
+          <div class="tag">Master <span id="db"></span></div>
+          <input
+            aria-label="Master"
+            id="volume"
+            type="range"
+            min="0"
+            max=".35"
+            step=".001"
+          />
+          <div id="meter"></div>
+          <small id="reading"></small>
+        </div>
+      </footer>
+      <div id="notice" hidden></div>
+    </div>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

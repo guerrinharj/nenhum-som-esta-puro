@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/wasm/
+public/pose.task
+*.png
+.local/
+
+nenhum-som-esta-puro.zip
+public/hand.task

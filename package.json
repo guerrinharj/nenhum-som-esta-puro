@@ -1,0 +1,38 @@
+{
+  "name": "nenhum-som",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && node offline.mjs",
+    "test": "vitest run",
+    "e2e": "node browser.mjs",
+    "preview": "vite preview",
+    "postinstall": "node prepare.mjs",
+    "model": "node prepare.mjs --model",
+    "camera:build": "mkdir -p .local && swiftc -module-cache-path .local/modules VisionCamera.swift -o .local/vision-camera",
+    "camera": ".local/vision-camera | node bridge.mjs"
+  },
+  "overrides": {
+    "postcss": "8.5.6",
+    "rollup": "4.59.0",
+    "esbuild": "0.27.3"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.17",
+    "fflate": "^0.8.3",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.58.2",
+    "prettier": "^3.6.2",
+    "three": "^0.179.1",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/three": "^0.179.0",
+    "fake-indexeddb": "^6.2.4",
+    "jsdom": "26.1.0",
+    "typescript": "^5.9.3"
+  }
+}
